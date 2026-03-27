@@ -1,0 +1,95 @@
+create table PSY(
+id NUMBER(4) CONSTRAINT psy_PK PRIMARY KEY,
+numer_identyfikacyjny VARCHAR2(10) NOT NULL,
+numer_boksu NUMBER(4) NOT NULL,
+imie VARCHAR2(15) NOT NULL,
+plec VARCHAR2(6) NOT NULL CONSTRAINT psy_PLEC_CH CHECK(plec='pies' OR plec='suczka'),
+znaki_szczegolne VARCHAR2(500),
+opis VARCHAR2(500),
+data_przyjecia DATE NOT NULL,
+id_rasy NUMBER(2) CONSTRAINT psy_id_rasy_FK REFERENCES psy(id)
+);
+
+
+create table RASY(
+id NUMBER(2) CONSTRAINT rasy_PK PRIMARY KEY,
+nazwa VARCHAR2(35) NOT NULL CONSTRAINT rasy_U UNIQUE,
+opis_rasy VARCHAR2(400)
+);
+
+CREATE INDEX PSY_IMIE ON PSY(imie);
+
+INSERT INTO RASY VALUES (3, 'cocker spaniel angielski', 'jedna z ras psów, należąca do grupy psów aportujących, płochaczy
+i psów wodnych.');
+INSERT INTO RASY VALUES(7, 'pinczer średni', null);
+
+select * from rasy;
+
+INSERT INTO PSY VALUES (130, '2021/134', 13, 'Dropsik', 'pies', null, 'Śliczny około
+trzymiesięczny szczeniak. Aktywny i rozbrykany', TO_DATE('15/12/2021', 'DD/MM/YYYY'), 7);
+
+ALTER TABLE PSY DROP CONSTRAINT psy_id_rasy_FK;
+ALTER TABLE PSY ADD CONSTRAINT psy_id_rasy_FK FOREIGN KEY(id_rasy) REFERENCES RASY(id);
+
+INSERT INTO PSY VALUES (142, '2021/125', 7, 'Fiona', 'suczka', null, 'Łagodna, ufna
+sunia', TO_DATE('5 LISTOPAD 2021', 'DD month YYYY'), 3);
+
+SELECT * FROM PSY;
+
+UPDATE PSY
+SET numer_boksu=14
+WHERE numer_identyfikacyjny='2021/134';
+
+DELETE FROM PSY
+WHERE id=142;
+
+SELECT * FROM RASY;
+SELECT * FROM PSY;
+
+COMMIT;
+
+
+
+insert into rasy values(2, 'husky syberyjski',' psy z sekcji północnych psów zaprzęgowych');
+
+insert into rasy values(5, 'jamnik', NULL);
+
+
+
+insert into psy values (142,'2021/125',7,'Fiona', 'suczka', NULL, 'Łagodna, ufna sunia', to_date('05/11/2021','DD/MM/YYYY'), 3);
+
+
+
+insert into psy values(150, '2020/35', 15, 'Filemon', 'pies', 'tęczówki różnych kolorów', 'Energiczny, lubi długie spacery.', to_date('12/12/2020', 'DD/MM/YYYY'), 5); 
+
+insert into psy values(134, '2020/12', 6, 'Gabi', 'suczka', 'biała plama na karku', 'Łagodna, lgnie do ludzi.', to_date('05/10/2020', 'DD/MM/YYYY'), 3);
+
+insert into psy values(450, '2022/102', 6, 'Bobik', 'pies', NULL, 'Pies bardzo łagodny i lękliwy.', to_date('15/08/2022', 'DD/MM/YYYY'), 3);
+
+
+
+update psy
+set numer_boksu=13
+where numer_identyfikacyjny='2021/134';
+
+commit;
+
+SELECT p.numer_identyfikacyjny, p.imie, p.plec,
+    UPPER(r.nazwa) AS "Nazwa rasy",
+    TO_CHAR(p.data_przyjecia, 'DD month YYYY') AS "Data przyjęcia"
+FROM Psy p
+JOIN Rasy r ON p.id_rasy = r.id
+WHERE p.data_przyjecia >= DATE '2020-11-01'
+ORDER BY r.nazwa ASC, p.imie ASC;
+
+
+
+
+
+
+
+
+
+
+
+
